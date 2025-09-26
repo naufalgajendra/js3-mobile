@@ -3,11 +3,23 @@ void main() {
 
   // Simulasi beberapa input
   hitungBMI(170, 65, riwayat);   // valid
-  hitungBMI(165, -75, riwayat);  // tidak valid (berat negatif)
-  hitungBMI(0, 70, riwayat);     // tidak valid (tinggi 0)
+  hitungBMI(165, -75, riwayat);  // tidak valid
+  hitungBMI(0, 70, riwayat);     // tidak valid
   hitungBMI(180, 85, riwayat);   // valid
 
-  // Tampilkan riwayat menggunakan perulangan
+  print("\n=== History Awal ===");
+  tampilkanRiwayat(riwayat);
+
+  // Hapus 1 riwayat
+  hapusHistory(riwayat, 0);
+
+  print("\n=== Setelah Hapus Index 0 ===");
+  tampilkanRiwayat(riwayat);
+
+  // Clear semua riwayat
+  clearHistory(riwayat);
+
+  print("\n=== Setelah Clear History ===");
   tampilkanRiwayat(riwayat);
 }
 
@@ -34,7 +46,7 @@ void hitungBMI(double tinggiCm, double beratKg, List<Map<String, dynamic>> riway
     return;
   }
 
-  // Hitung BMI menggunakan fungsi terpisah
+  // Hitung BMI
   double bmi = bmiCalculation(tinggiCm, beratKg);
 
   // Tentukan kategori
@@ -49,24 +61,48 @@ void hitungBMI(double tinggiCm, double beratKg, List<Map<String, dynamic>> riway
     kategori = "Obesitas";
   }
 
-  // Simpan hasil ke riwayat
+  // Simpan hasil ke history
+  tambahHistory(riwayat, tinggiCm, beratKg, bmi, kategori);
+}
+
+/// Tambah data ke history
+void tambahHistory(List<Map<String, dynamic>> riwayat,
+    double tinggi, double berat, double bmi, String kategori) {
   riwayat.add({
-    'tinggi': tinggiCm,
-    'berat': beratKg,
+    'tinggi': tinggi,
+    'berat': berat,
     'bmi': bmi,
     'kategori': kategori,
   });
 }
 
+/// Hapus 1 data history berdasarkan index
+void hapusHistory(List<Map<String, dynamic>> riwayat, int index) {
+  if (index < 0 || index >= riwayat.length) {
+    print("⚠️ Index tidak valid!");
+    return;
+  }
+  riwayat.removeAt(index);
+  print("✅ History pada index $index berhasil dihapus.");
+}
+
+/// Clear seluruh history
+void clearHistory(List<Map<String, dynamic>> riwayat) {
+  riwayat.clear();
+  print("🗑️ Semua history telah dihapus.");
+}
+
+/// Tampilkan seluruh history
 void tampilkanRiwayat(List<Map<String, dynamic>> riwayat) {
   if (riwayat.isEmpty) {
     print("Riwayat masih kosong.");
     return;
   }
 
-  for (var data in riwayat) {
+  for (int i = 0; i < riwayat.length; i++) {
+    var data = riwayat[i];
     print(
-      "Tinggi: ${data['tinggi']} cm, Berat: ${data['berat']} kg, "
+      "[$i] Tinggi: ${data['tinggi']} cm, Berat: ${data['berat']} kg, "
       "BMI: ${data['bmi'].toStringAsFixed(2)}, Kategori: ${data['kategori']}",
     );
   }
