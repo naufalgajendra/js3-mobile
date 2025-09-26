@@ -11,6 +11,12 @@ void main() {
   tampilkanRiwayat(riwayat);
 }
 
+/// Fungsi khusus untuk menghitung BMI
+double bmiCalculation(double tinggiCm, double beratKg) {
+  double tinggiM = tinggiCm / 100;
+  return beratKg / (tinggiM * tinggiM);
+}
+
 void hitungBMI(double tinggiCm, double beratKg, List<Map<String, dynamic>> riwayat) {
   // Validasi input
   if (tinggiCm <= 0 || beratKg <= 0) {
@@ -28,13 +34,10 @@ void hitungBMI(double tinggiCm, double beratKg, List<Map<String, dynamic>> riway
     return;
   }
 
-  // Konversi tinggi dari cm ke m
-  double tinggiM = tinggiCm / 100;
+  // Hitung BMI menggunakan fungsi terpisah
+  double bmi = bmiCalculation(tinggiCm, beratKg);
 
-  // Hitung BMI
-  double bmi = beratKg / (tinggiM * tinggiM);
-
-  // Tentukan kategori menggunakan percabangan
+  // Tentukan kategori
   String kategori;
   if (bmi < 18.5) {
     kategori = "Kurus";
